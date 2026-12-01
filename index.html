@@ -216,6 +216,8 @@
   .cmp img { height: 320px; width: auto; display: block; border-radius: 12px; border: 1px solid var(--line); }
   .cmp > div:not(.arrow) { display: flex; flex-direction: column; }
   .cmp p { font-size: 15px; color: #444; margin-top: 10px; }
+  .cmp .imgwrap { position: relative; display: block; }
+  .cmp .tag { position: absolute; top: 10px; left: 10px; background: var(--navy, #1e448f); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 1px; padding: 4px 13px; border-radius: 999px; }
   .uirow { display: flex; gap: 24px; margin-top: 56px; align-items: flex-start; }
   .uirow .ui-media { height: 386px; border-radius: 12px; overflow: hidden; background: #2d2550; }
   .uirow .ui-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -427,9 +429,9 @@
     <div class="pf-photo"><img src="assets/profile.jpg" alt="강다영 프로필 사진" onerror="this.remove()"><span class="todo">[프로필 사진]<br>assets/profile.jpg</span></div>
     <div class="pf-text">
       <h3>디자인을 이해하고 숫자로 검증하는 프론트엔드 개발자, 강다영</h3>
-      <p>디자인 전공, 디자인팀 인턴을 거쳐 SSAFY에서 개발을 배웠습니다.<br>
+      <p>디자인 전공, 디자인팀 인턴을 거쳐 개발을 배웠습니다.<br>
       Figma로 설계한 화면을 <b>React · Vue · React Native로 직접 구현</b>해 왔고,<br>
-      동글서울에서는 첫 로딩을 구간별로 재서 <b>병목 62%를 찾고</b>, 메모리를 <b>690 → 440MB</b>로 줄였습니다.<br>
+      첫 로딩을 구간별로 측정해 병목을 찾고 메모리를 줄여 본 경험도 있습니다.<br>
       화면을 그리는 사람에서, <b>화면이 빠르고 정확하게 돌아가게 만드는 사람</b>이 되었습니다.</p>
     </div>
   </div>
@@ -497,26 +499,26 @@
       </div>
     </div>
     <div>
-      <div class="sk"><div><div class="nm"><span>01</span>JavaScript</div><div class="dots" data-n="4"></div></div>
+      <div class="sk"><div><div class="nm"><span>01</span>JavaScript</div><div class="dots" data-n="3"></div></div>
         <ul>
           <li>Vite 플러그인으로 무거운 계산을 빌드 때 미리 끝내 로딩을 줄일 수 있습니다.</li>
           <li>Float32Array 같은 타입 배열로 대량의 3D 데이터를 가볍게 다룰 수 있습니다.</li>
           <li>performance.measure로 구간별 시간을 재서 병목을 찾을 수 있습니다.</li></ul></div>
-      <div class="sk"><div><div class="nm"><span>02</span>React, TypeScript</div><div class="dots" data-n="4"></div></div>
+      <div class="sk"><div><div class="nm"><span>02</span>React, TypeScript</div><div class="dots" data-n="3"></div></div>
         <ul>
           <li>디자인 시스템을 공용 스타일과 컴포넌트로 만들어 화면 전체에 적용할 수 있습니다.</li>
           <li>서버 응답을 스키마로 검증해 예상 못 한 값에도 화면이 멈추지 않게 할 수 있습니다.</li>
           <li>에러 바운더리로 한 곳의 오류가 앱 전체를 멈추지 않게 막을 수 있습니다.</li></ul></div>
-      <div class="sk"><div><div class="nm"><span>03</span>Three.js</div><div class="dots" data-n="4"></div></div>
+      <div class="sk"><div><div class="nm"><span>03</span>Three.js</div><div class="dots" data-n="3"></div></div>
         <ul>
           <li>지오메트리를 합치고 인덱스로 바꿔 3D 메모리를 줄일 수 있습니다.</li>
           <li>GPU 업로드를 나누고 셰이더를 미리 컴파일해 로딩 뒤 멈춤을 없앨 수 있습니다.</li>
           <li>실제 지도 데이터(OpenStreetMap)로 3D 도로와 다리를 생성할 수 있습니다.</li></ul></div>
-      <div class="sk"><div><div class="nm"><span>04</span>Vue.js</div><div class="dots" data-n="3"></div></div>
+      <div class="sk"><div><div class="nm"><span>04</span>Vue.js</div><div class="dots" data-n="2"></div></div>
         <ul>
           <li>컨셉과 UI/UX 설계부터 Vue 화면 구현까지 할 수 있습니다.</li>
           <li>오래 걸리는 작업 동안 사용자가 지루하지 않게 대기 흐름을 설계할 수 있습니다.</li></ul></div>
-      <div class="sk"><div><div class="nm"><span>05</span>React Native</div><div class="dots" data-n="3"></div></div>
+      <div class="sk"><div><div class="nm"><span>05</span>React Native</div><div class="dots" data-n="2"></div></div>
         <ul>
           <li>역할에 따라 메뉴가 바뀌는 앱 셸과 화면 전환 구조를 만들 수 있습니다.</li>
           <li>앱이 다시 앞으로 올 때 최신 데이터를 다시 불러오게 처리할 수 있습니다.</li></ul></div>
@@ -599,13 +601,13 @@
   <div class="rtitle">
     <div class="kicker">동글서울 · 3D 월드</div>
     <h3>OpenStreetMap 데이터를 활용한 실제 서울 도로망 구축</h3>
-    <p>랜드마크를 최소 신장 트리로 잇고 A*로 깐 자동 생성 도로는 실제 서울과 모양이 달라, 길과 레이스 코스가 어긋났습니다.<br>실제 서울 도로망의 구조는 살리되 게임에 맞게 단순화하고, 그 과정을 스크립트로 묶어 지도가 바뀌어도 다시 실행하면 되게 했습니다.</p>
+    <p>랜드마크를 최소 신장 트리로 잇고 A*로 깐 자동 생성 도로는 실제 서울과 모양이 달라, 길과 레이스 코스가 어긋났습니다.<br>실제 서울 도로망의 구조는 살리되 게임에 맞게 단순화하고, 다듬는 과정을 수작업 대신 스크립트로 묶어, 원본 지도가 갱신돼도 처음부터 손대지 않고 재실행으로 도로망을 다시 생성할 수 있게 했습니다.</p>
   </div>
   <div class="flow" style="margin-top:34px"><div class="fbox"><div class="k">01</div><h5>OSM 원본</h5><p>서울 도로, 한강 다리, 2호선 노선을 OpenStreetMap에서 받기</p></div><div class="arrow">→</div><div class="fbox"><div class="k">02</div><h5>원본 정리</h5><p>받아 온 노선을 동글서울 좌표로 옮기는 스크립트</p></div><div class="arrow">→</div><div class="fbox"><div class="k">03</div><h5>섬에 맞춰 변환</h5><p>섬 모양대로 자르기, 차선, 철도 교차, 끊긴 길 잇기</p></div><div class="arrow">→</div><div class="fbox"><div class="k">04</div><h5>roads.json</h5><p>노선 65개를 데이터 한 파일로 저장</p></div><div class="arrow">→</div><div class="fbox"><div class="k">05</div><h5>3D 생성</h5><p>차도, 차선, 교차로, 정지선, 다리를 화면에 그리기</p></div></div>
   <div class="cmp">
-    <div><img src="assets/dongle-seoul-roads-before.png" alt="전: 자동 생성 도로 지도"><p><b>전</b> 랜드마크를 잇는 자동 생성 도로 (최소 신장 트리 + A*)</p></div>
+    <div><div class="imgwrap"><span class="tag">전</span><img src="assets/dongle-seoul-roads-before.png" alt="전: 자동 생성 도로 지도"></div><p>랜드마크를 잇는 자동 생성 도로 (최소 신장 트리 + A*)</p></div>
     <div class="arrow">→</div>
-    <div><img src="assets/dongle-seoul-roads-after.png" alt="후: 실제 서울 도로망 지도"><p><b>후</b> 실제 서울 도로망을 게임에 맞게 단순화 (겹친 조각, 다리 끝 끊김, 막다른 길까지 정리)</p></div>
+    <div><div class="imgwrap"><span class="tag">후</span><img src="assets/dongle-seoul-roads-after.png" alt="후: 실제 서울 도로망 지도"></div><p>실제 서울 도로망을 게임에 맞게 단순화 (겹친 조각, 다리 끝 끊김, 막다른 길까지 정리)</p></div>
   </div>
   <div class="page">09</div>
 </section>
@@ -655,10 +657,10 @@
   </div>
   <div class="ts">
     <div class="k red">상황</div><div><p>야간 자동 배포 뒤, 로그인하면 게임 대신 <b>배경색만</b> 보였습니다.</p></div>
-    <div class="k">원인</div><div><p>운영 → 개발 브랜치 역머지에서 코드가 섞여 <b>선언 안 된 이름</b>이 생겼고, 렌더 중 오류 하나가 <b>React 트리 전체를 내렸습니다.</b><br>JS는 실행 전엔 이 오류를 모릅니다.</p></div>
+    <div class="k">원인</div><div><p>운영 → 개발 브랜치 역머지에서 코드가 섞여 <b>선언 안 된 이름</b>이 생겼습니다.<br>JS는 실행 전에 이런 오류를 알 수 없기 때문에, 렌더 도중 터진 오류 하나가 <b>React 트리 전체를 내렸습니다.</b></p></div>
     <div class="k mint">해결</div><div><p>빠진 선언을 복구하는 핫픽스를 바로 배포했습니다.</p></div>
-    <div class="k mint">재발 방지</div><div><p>① 선언 안 된 이름을 찾는 <b>정적 검사 테스트</b>를 CI에 추가 ② 최상단 <b>에러 바운더리</b>로 한 곳이 깨져도 전체가 죽지 않게</p></div>
-    <div class="k">배운 점</div><div><p>"테스트 통과 = 안전"이 아닙니다.<br><b>새는 곳을 하나씩 테스트로 막는 것</b>이 운영을 지킵니다.</p></div>
+    <div class="k mint">후속 조치</div><div><p>① CI에 <b>정적 검사 테스트</b>를 넣어 선언 안 된 이름을 배포 전에 걸러냈습니다.<br>② 최상단에 <b>에러 바운더리</b>를 둬, 한 화면이 깨져도 앱 전체가 내려가지 않게 했습니다.</p></div>
+    <div class="k">배운 점</div><div><p>테스트를 통과했다고 안전한 건 아니었습니다.<br>문제가 났던 자리를 <b>하나씩 테스트로 막아 두니</b> 같은 사고가 다시 나지 않았습니다.</p></div>
   </div>
   <div class="page">11</div>
 </section>
@@ -776,7 +778,7 @@
   <div class="rtitle">
     <div class="kicker">공구한 · 무한 캐러셀</div>
     <h3>브라우저 동작과 접근성을 고려한 캐러셀 구현</h3>
-    <p>양 끝에 복제본을 둔 <b>[4, 1, 2, 3, 4, 1]</b> 구조로 한 방향으로만 돌게 만들고,<br>구현하며 부딪힌 브라우저 동작과 접근성을 함께 챙겼습니다.</p>
+    <p>양 끝에 복제본을 둔 <b>[4, 1, 2, 3, 4, 1]</b> 구조로 한 방향으로만 돌게 만들고,<br>구현하며 부딪힌 브라우저 동작과 접근성을 함께 고려하였습니다.</p>
   </div>
   <div class="cara2">
     <div class="vp sm"><span class="vpl">끝 복제본에 닿으면 애니메이션을 끄고 진짜 자리로 이동</span><div class="ctrack"><span class="cc clone"><b>4</b><small>복제</small></span><span class="cc real"><b>1</b></span><span class="cc real active"><b>2</b></span><span class="cc real"><b>3</b></span><span class="cc real"><b>4</b></span><span class="cc clone"><b>1</b><small>복제</small></span></div></div>
@@ -798,15 +800,15 @@
   </div>
   <div class="fx">
     <div class="ts" style="margin-top:0">
-      <div class="k red">상황</div><div><p>새 버전을 배포한 뒤 다시 들어온 사용자는 <b>상품 상세 화면이 통째로 뜨지 않았습니다.</b><br>강력 새로고침을 아는 사람만 빠져나올 수 있었습니다.</p></div>
+      <div class="k red">상황</div><div><p>새 버전을 배포한 뒤 다시 들어온 사용자는 <b>상품 상세 화면이 통째로 뜨지 않았습니다.</b><br>대부분은 빈 화면에 그대로 막혔고, <b>강력 새로고침(Ctrl+F5)</b>을 아는 일부만 겨우 빠져나올 수 있었습니다.</p></div>
       <div class="k">원인</div><div><p>빌드마다 JS 파일 이름(해시)이 바뀝니다.<br>그런데 <code>index.html</code>에 캐시 규칙이 없어 브라우저가 <b>옛 index.html을 알아서 캐시</b>했고,<br>이미 지워진 파일을 요청해 <b>404</b>가 났습니다.<br>상품 상세처럼 나중에 불러오는(lazy) 화면만 깨진 이유입니다.</p></div>
       <div class="k mint">해결</div><div><p><b>index.html만 캐시하지 않고</b>(no-store), 이름에 해시가 붙은 <code>/assets/*</code>는 <b>1년 캐시</b>를 그대로 두었습니다.<br>내용이 바뀌면 이름도 바뀌니 오래 두어도 안전합니다.</p></div>
-      <div class="k">놓치기 쉬운 점</div><div><p>nginx는 하위 블록에 헤더를 하나라도 추가하면 상위 보안 헤더를 물려주지 않습니다.<br>빠져 있던 <b>보안 헤더를 다시 적고</b> <code>nginx -t</code>로 확인했습니다.</p></div>
+      <div class="k mint">개선</div><div><p>nginx는 하위 블록에 헤더를 하나라도 추가하면 상위 보안 헤더를 물려주지 않습니다.<br>빠져 있던 <b>보안 헤더를 다시 적고</b> <code>nginx -t</code>로 확인했습니다.</p></div>
     </div>
     <div class="gest">
-      <div class="gcol"><div class="gh red">전 · index.html도 캐시</div>
+      <div class="gcol"><div class="gh red">전 : index.html도 캐시</div>
         <div class="gpg cflow"><span class="cb old">옛 index.html<small>브라우저 캐시</small></span><span class="ca">→</span><span class="cb bad">detail-<b>a1b2</b>.js<small>404 · 배포로 지워짐</small></span></div></div>
-      <div class="gcol"><div class="gh mint">후 · index.html만 매번 새로</div>
+      <div class="gcol"><div class="gh mint">후 : index.html만 매번 새로</div>
         <div class="gpg cflow"><span class="cb">새 index.html<small>no-store</small></span><span class="ca">→</span><span class="cb good">detail-<b>c3d4</b>.js<small>200 · 1년 캐시</small></span></div></div>
     </div>
   </div>
@@ -855,30 +857,6 @@
   <div class="page">20</div>
 </section>
 
-<!-- 10-2. 패밀링크 기술 -->
-<section class="slide">
-  <div class="rtitle">
-    <div class="kicker">패밀링크 · 트러블슈팅</div>
-    <h3>중첩 스크롤 제거를 통한 통화 리포트 열람 문제 해결</h3>
-  </div>
-  <div class="fx">
-    <div class="ts" style="margin-top:0">
-      <div class="k red">상황</div><div><p>통화 기록이 4건을 넘으면 옆으로 밀어도 목록이 움직이지 않아, <b>뒤쪽 통화 리포트를 열 수 없었습니다.</b></p></div>
-      <div class="k">원인</div><div><p>가로로 미는 통화 목록이, 피보호자를 좌우로 넘기는 <b>페이저 안에 겹쳐</b> 있었습니다.<br>Android는 가로로 조금만 밀어도 <b>바깥 페이저가 제스처를 먼저 가져가고</b> 안쪽 목록에는 취소를 보냅니다.</p></div>
-      <div class="k">1차 시도</div><div><p>목록을 만지는 순간 페이저를 끄게 했습니다.<br>에뮬레이터에선 됐지만 <b>실기기에선 실패</b> — 상태가 바뀌기 전에 첫 드래그가 먼저 지나갔습니다.<br>JS에서 바꾼 상태가 <b>네이티브의 제스처 판단보다 늦었기</b> 때문입니다.</p></div>
-      <div class="k">왜 다른 길로</div><div><p>정석은 <b>gesture-handler · pager-view</b>처럼 제스처를 네이티브에서 처리하는 라이브러리로 안쪽 목록이 제스처를 지키게 하는 것입니다.<br>하지만 프로젝트에 없던 <b>네이티브 의존성 추가와 재빌드</b>가 필요했고, <b>마감 직전</b>이라 다른 화면까지 흔들 위험이 컸습니다.<br>같은 방향 중첩 스크롤은 사용자에게도 헷갈리는 구조라, <b>충돌을 이기기보다 없애기로</b> 했습니다.</p></div>
-      <div class="k mint">해결</div><div><p>가로 스크롤을 없애 <b>충돌 자체를 제거</b>했습니다.<br>한 줄에 3건씩 <b>줄바꿈</b>하고, 4번째부터는 아래 줄에 쌓아 세로로 봅니다.<br>피보호자 좌우 넘기기는 그대로 둡니다.</p></div>
-      <div class="k mint">결과</div><div><p>실기기(갤럭시 S10)에서 4건이 3 + 1 두 줄로 보이고 모두 열리는 것을 확인, 테스트로 고정했습니다.</p></div>
-    </div>
-    <div class="gest">
-      <div class="gcol"><div class="gh red">전 · 가로 스크롤</div>
-        <div class="gpg"><span class="gpl">← 피보호자 넘기기 →</span><div class="crow over"><i>10:32</i><i>15:30</i><i>18:30</i><i>21:05</i></div><span class="gnote red">가로 드래그를 바깥이 가져감</span></div></div>
-      <div class="gcol"><div class="gh mint">후 · 3열 줄바꿈</div>
-        <div class="gpg"><span class="gpl">← 피보호자 넘기기 →</span><div class="crow wrap"><i>10:32</i><i>15:30</i><i>18:30</i><i>21:05</i></div><span class="gnote mint">세로로 모두 열람</span></div></div>
-    </div>
-  </div>
-  <div class="page">21</div>
-</section>
 
 <!-- 10-3. 패밀링크 이미지 -->
 <section class="slide">
@@ -891,14 +869,14 @@
       <div class="k red">상황</div><div><p>서버는 알림마다 보낸 사람의 사진 주소를 주는데, 알림 목록에는 <b>항상 이름 첫 글자만</b> 보였습니다.<br>리포트, 일정처럼 보낸 사람이 없는 알림은 모두 <b>'알'</b>로 보여, 사용자가 사진이 빠진 줄 알았습니다.</p></div>
       <div class="k">원인</div><div><p>서버 응답을 읽는 프론트 파서가 사진 주소의 <b>타입만 검사하고 돌려주지 않았습니다.</b><br>화면까지 값이 오지 않아 사진이 그려질 수 없었습니다.</p></div>
       <div class="k mint">해결</div><div><p>파서가 사진 주소를 넘기게 하고, <b>빈 문자열은 null로 정리</b>해 대체 표시로 가게 했습니다.<br>사진은 팀의 이미지 캐시 컴포넌트로 그려 <b>한 번만 내려받습니다.</b></p></div>
-      <div class="k mint">한 걸음 더</div><div><p>사진이 없으면 첫 글자 대신 <b>알림 종류 아이콘</b>을 그렸습니다.<br>아이콘은 <b>눌렀을 때 이동할 탭의 아이콘</b>과 같게 해 어디로 갈지 예측할 수 있게 했고, 원 크기(46)를 사진과 같게 해 목록 줄이 어긋나지 않게 했습니다.</p></div>
+      <div class="k mint">개선</div><div><p>사진이 없으면 첫 글자 대신 <b>알림 종류 아이콘</b>을 그렸습니다.<br>아이콘은 <b>눌렀을 때 이동할 탭의 아이콘</b>과 같게 해 어디로 갈지 예측할 수 있게 했고, 원 크기(46)를 사진과 같게 해 목록 줄이 어긋나지 않게 했습니다.</p></div>
     </div>
     <div class="gest">
-      <div><div class="gh red">전 · 첫 글자만</div><div class="gpg nlist"><div class="nrow"><span class="nav ini">김</span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
-      <div><div class="gh mint">후 · 사진, 없으면 이동할 탭 아이콘</div><div class="gpg nlist"><div class="nrow"><span class="nav pic"><img src="assets/fl-avatar.jpg" alt=""></span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M9 17v-4 M12 17v-7 M15 17v-2"/></svg></span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16 M9 3v4 M15 3v4"/></svg></span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
+      <div><div class="gh red">전 : 첫 글자만</div><div class="gpg nlist"><div class="nrow"><span class="nav ini">김</span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
+      <div><div class="gh mint">후 : 사진, 없으면 이동할 탭 아이콘</div><div class="gpg nlist"><div class="nrow"><span class="nav pic"><img src="assets/fl-avatar.jpg" alt=""></span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M9 17v-4 M12 17v-7 M15 17v-2"/></svg></span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16 M9 3v4 M15 3v4"/></svg></span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
     </div>
   </div>
-  <div class="page">22</div>
+  <div class="page">21</div>
 </section>
 
 <!-- 11. Blind Dating -->
@@ -927,7 +905,7 @@
       <div class="phone" style="aspect-ratio:696/1460"><img src="assets/blind-matching.png" alt="매칭 화면"></div>
     </div>
   </div>
-  <div class="page">23</div>
+  <div class="page">22</div>
 </section>
 
 <!-- 11-2. Blind Dating 스와이프 -->
@@ -952,7 +930,7 @@
       </div>
     </div>
   </div>
-  <div class="page">24</div>
+  <div class="page">23</div>
 </section>
 
 <!-- 12. 강점 -->
@@ -968,7 +946,7 @@
       <p>남은 단계가 보이는 판매자 전환, 실수로 고르지 않게 기준을 나눈 스와이프처럼<br>사용자가 지금 알아야 할 것과 다음에 할 일이 보이게 만들었습니다.</p></div></div>
   </div>
   <div style="position:absolute;left:88px;bottom:64px;font-size:22px;font-weight:700">감사합니다. <span class="sub" style="font-weight:400;font-size:17px;margin-left:16px">kdyarchive@naver.com · <a href="https://github.com/ekdudzkd" style="color:inherit;text-decoration:none">github.com/ekdudzkd</a></span></div>
-  <div class="page">25</div>
+  <div class="page">24</div>
 </section>
 
 </div></div>
