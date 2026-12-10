@@ -123,7 +123,7 @@
   .cflow { display: flex; align-items: center; gap: 10px; padding: 18px 14px; }
   .cb { flex: 1; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; font-size: 16px; text-align: center; color: #333; }
   .cb small { display: block; font-size: 14px; margin-top: 4px; color: var(--sub); }
-  .cb.old { color: var(--sub); } .cb.bad { border-color: var(--bad); } .cb.bad small { color: var(--bad); font-weight: 700; }
+  .cb.old { color: var(--sub); } .cb.bad { border-color: var(--bad); } .cb.bad small { color: var(--bad); font-weight: 700; } .cb.bad b { color: var(--bad); }
   .cb.good { border-color: var(--accent); } .cb.good small { color: var(--accent); font-weight: 700; }
   .ca { color: var(--sub); font-size: 19px; }
   .nlist { padding: 8px 14px; }
@@ -153,7 +153,7 @@
   .bshow .bsteps li { animation-duration: 15s; }
   .bshow .bsteps span { font-size: 16px; }
   .bsteps span b { display: inline; font-size: inherit; font-weight: 700; color: var(--accent); }
-  .bshow { grid-template-columns: 360px 1fr; }
+  .bshow { grid-template-columns: 1fr 360px; }
   .bshow .bsteps li { padding: 13px 0 13px 52px; }
   .browser .view > .todo-box { display: grid; place-content: center; text-align: center; border-radius: 0; }
   .bshow .bsteps li:nth-child(2) { animation-delay: -10s; } .bshow .bsteps li:nth-child(3) { animation-delay: -5s; }
@@ -194,16 +194,31 @@
   /* 캐러셀 자료화면: 배너 3개 전부 깔고, 보이는 만큼(0.5+1+0.5)을 창으로, 바깥은 희미 */
   .cstage { width: 1080px; margin: 44px auto 0; }
   .cframe { position: relative; }
-  .cbanners { display: flex; border-radius: 12px; overflow: hidden; }
-  .cvb { flex: 1; aspect-ratio: 1.86 / 1; display: grid; place-items: center; background: #dce6f6; border-right: 2px solid #fff; }
+  .cclip { overflow: hidden; border-radius: 12px; background: #dce6f6; }
+  .cbanners { display: flex; width: max-content; animation: cslide 10.4s ease-in-out infinite; }
+  @keyframes cslide {
+    0%, 19.231%  { transform: translateX(0); }
+    25%, 44.231% { transform: translateX(-360px); }
+    50%, 69.231% { transform: translateX(-720px); }
+    75%, 94.231% { transform: translateX(-1080px); }
+    100%         { transform: translateX(-1440px); }
+  }
+  .cvb { position: relative; flex: 0 0 360px; aspect-ratio: 1.86 / 1; display: grid; place-items: center; background: #dce6f6; border-right: 2px solid #fff; }
   .cvb:last-child { border-right: 0; }
   .cvb b { font-size: 46px; font-weight: 800; color: var(--accent); }
+  .cvb.clone { opacity: .5; background: #e9f0fa; }
+  .cvb.clone::before { content: '복제본'; position: absolute; top: 12px; left: 0; right: 0; text-align: center; font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--accent); }
+  .cvb.clone::after { content: ''; position: absolute; inset: 7px; border: 2px dashed var(--accent); border-radius: 8px; }
   .cveil { position: absolute; top: 0; bottom: 0; width: 16.667%; background: rgba(255,255,255,.64); pointer-events: none; }
   .cveil.l { left: 0; border-radius: 12px 0 0 12px; }
   .cveil.r { right: 0; border-radius: 0 12px 12px 0; }
   .cwin { position: absolute; left: 16.667%; width: 66.666%; top: -10px; bottom: -10px; border: 3px solid var(--accent); border-radius: 12px; pointer-events: none; box-shadow: 0 6px 20px rgba(30,68,143,.14); }
+  @media print { .cbanners { animation: none; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .cbanners { animation: none; } }
   .cnav { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 22px; }
-  .cnb { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; font-size: 20px; color: var(--sub); font-weight: 700; }
+  .cnb { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; display: grid; place-items: center; font-size: 24px; line-height: 1; color: var(--sub); font-weight: 700; }
+  .cnb.pause { display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .cnb.pause i { width: 3px; height: 14px; border-radius: 1px; background: var(--sub); }
   .ccards.c4 { grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 30px; }
   .ccards.c4 .card { padding: 22px 20px; }
   .ccards.c4 .card h5 { color: var(--text); font-size: 16.5px; }
@@ -582,7 +597,7 @@
       <div class="pj"><div class="n">03</div><div><div class="t">패밀링크</div><div class="m">2026.07 – 2026.08<br>6인 프로젝트</div></div>
         <div><p class="what">AI 안부전화로 가족 대화를 잇는 Android 앱</p><p class="r">프론트엔드 · UI/UX 디자인</p></div></div>
       <div class="pj"><div class="n">04</div><div><div class="t">Blind Dating</div><div class="m">2026.05 – 2026.06<br>2인 프로젝트</div></div>
-        <div><p class="what">AI 아바타와 취향 질문으로 매칭하는 웹 서비스</p><p class="r">컨셉 · UI/UX · Vue 프론트엔드</p></div></div>
+        <div><p class="what">AI 아바타와 취향 질문으로 매칭하는 웹앱</p><p class="r">컨셉 · UI/UX · Vue 프론트엔드</p></div></div>
     </div>
   </div>
 </section>
@@ -602,8 +617,7 @@
           <li><b>판매자센터</b> 판매자 전환, 공동구매 관리, 정산 화면</li>
           <li><b>디자인 시스템</b> 공용 스타일, 버튼, 빈 화면 패턴</li>
           <li><b>로그인 유지</b> 토큰 자동 재발급</li>
-          <li>인앱 알림, 에스크로와 코인 결제 상태 화면</li>
-          <li>서버 응답 스키마 검증, <b>예상 못 한 값에도 화면 멈춤 방지</b></li>
+          <li>에스크로와 코인 결제 상태 화면</li>
         </ul>
       </div>
       <div class="foot meta">2026.08.18 – 09.28&emsp;SSAFY 특화 프로젝트</div>
@@ -622,20 +636,19 @@
 <section class="slide">
   <div class="rtitle">
     <div class="kicker">공구한 | 구매자, 판매자 화면</div>
-    <h3>다음 행동이 보이는 구매, 판매 화면 설계</h3>
-    <p>화면마다 "사용자가 지금 가장 먼저 알아야 하는 것"을 정하고,<br>그것이 첫눈에 보이도록 배치를 바꿨습니다.</p>
+    <h3>다음 행동이 보이는 화면 설계</h3>
   </div>
   <div class="bshow">
-    <ol class="bsteps">
-      <li><b>상품이 먼저 보이는 홈</b><span>배너 네 장이 모두 서비스 설명이라 살 수 있는 상품은 스크롤해야 보였습니다.<br>첫 장만 소개로 두고 나머지는 <b>모집 중인 공동구매</b>로 연결했습니다.</span></li>
-      <li><b>남은 단계가 보이는 판매자 전환</b><span>인증 버튼 하나만 있어 얼마나 남았는지 몰랐습니다.<br><b>"2단계 중 1단계"</b>와 진행 막대, 송금 중에는 지금 하는 일을 보여 줍니다.</span></li>
-      <li><b>한눈에 보이는 주문/참여 현황</b><span>한 줄씩 펼치는 목록이라 상세에 다녀오면 다시 접혀 있었습니다.<br><b>건별 카드 + 상세 페이지</b>로 나누고, 상품 사진을 붙였습니다.</span></li>
-    </ol>
     <div class="browser"><div class="bar"><i></i><i></i><i></i><span>공구한</span></div><div class="view">
       <img src="assets/ggh-banner.webp" alt="공구한 홈 배너">
       <img src="assets/ggh-seller.gif" alt="공구한 판매자 전환 단계">
       <img src="assets/ggh-orders.jpg" alt="공구한 주문/참여 현황">
     </div></div>
+    <ol class="bsteps">
+      <li><b>상품이 먼저 보이는 홈</b></li>
+      <li><b>남은 단계가 보이는 판매자 전환</b></li>
+      <li><b>한눈에 보이는 주문/참여 현황</b></li>
+    </ol>
   </div>
   <div class="page">09</div>
 </section>
@@ -645,14 +658,19 @@
   <div class="rtitle">
     <div class="kicker">공구한 | 무한 캐러셀</div>
     <h3>브라우저 동작과 접근성을 고려한 캐러셀 구현</h3>
-    <p>배너를 <b>앞뒤 버튼</b>으로 넘길 때, 끝에서 처음으로(또는 처음에서 끝으로) 넘어가는 순간 화면이 반대로 <b>되감겨</b> 뚝 끊겼습니다.<br>양 끝에 <b>복제본</b>을 한 장씩 둬서 어느 방향으로 넘겨도 끊김 없이 이어지게 만들었습니다.</p>
+    <p>배너를 앞뒤 버튼으로 넘길 때, 끝에서 처음으로(또는 처음에서 끝으로) 넘어가는 순간 화면이 반대로 되감겨 뚝 끊겼습니다.<br>양 끝에 <b>복제본</b>을 한 장씩 둬서 어느 방향으로 넘겨도 끊김 없이 이어지게 만들었습니다.</p>
   </div>
   <div class="cstage">
     <div class="cframe">
-      <div class="cbanners">
-        <div class="cvb"><b>1</b></div>
-        <div class="cvb"><b>2</b></div>
-        <div class="cvb"><b>3</b></div>
+      <div class="cclip">
+        <div class="cbanners">
+          <div class="cvb clone"><b>4′</b></div>
+          <div class="cvb"><b>1</b></div>
+          <div class="cvb"><b>2</b></div>
+          <div class="cvb"><b>3</b></div>
+          <div class="cvb"><b>4</b></div>
+          <div class="cvb clone"><b>1′</b></div>
+        </div>
       </div>
       <div class="cveil l"></div>
       <div class="cveil r"></div>
@@ -661,14 +679,13 @@
     <div class="cnav">
       <span class="cnb">‹</span>
       <span class="cnb">›</span>
-      <span class="cnb">‖</span>
+      <span class="cnb pause"><i></i><i></i></span>
     </div>
   </div>
-  <div class="ccards c4">
-    <div class="card"><div class="tag2 red">버그</div><h5>탭을 다녀오면 배너가 툭툭 끊김</h5><p>애니메이션 복구를 <code>requestAnimationFrame</code>으로 했더니, <b>뒤에 있는 탭에선 rAF가 멈춰</b> 애니메이션이 꺼진 채 굳었습니다.<br>뒤에서도 실행되는 <b>타이머로 바꿔</b> 해결했습니다.</p></div>
-    <div class="card"><div class="tag2 red">버그</div><h5>배너가 완전히 뜨기까지 800ms</h5><p>자리를 옮길 때 트랙 이동만 끄고 <b>배너 투명도 전환은 그대로</b> 두어, 페이드가 두 번 이어졌습니다.<br>옮기는 순간 둘 다 꺼서 <b>400ms</b>로 줄였습니다.</p></div>
-    <div class="card"><div class="tag2 red">버그</div><h5>calc 계산을 Chrome이 무시</h5><p><code>min()</code>이 든 CSS 변수에 숫자를 곱하면 Chrome이 곱수를 무시해 한 칸만 움직였습니다.<br>이동 거리를 <b>화면에서 직접 재서</b> JS로 넣었습니다.</p></div>
-    <div class="card"><div class="tag2 mint">접근성</div><h5>멈출 수 있는 자동 재생</h5><p><b>멈춤 버튼</b>을 두고(WCAG 2.2.2), 마우스를 올리거나 키보드로 들어오면 멈춥니다.<br><b>움직임 줄이기</b> 설정 사용자에게는 멈춘 채 시작합니다.</p></div>
+  <div class="ccards">
+    <div class="card"><h5>다른 탭 방문 시 배너 멈춤</h5><p>자동 재생을 <code>requestAnimationFrame</code>으로 만들었더니, <b>다른 탭에 가 있는 동안 rAF가 멈춰</b> 돌아와도 배너가 다시 재생되지 않았습니다.<br>백그라운드에서도 실행되는 <b>타이머로 바꿔</b> 해결했습니다.</p></div>
+    <div class="card"><h5>Chrome에서 한 칸만 넘어가고 멈춤</h5><p><code>min()</code>이 든 CSS 변수에 숫자를 곱하면 <b>Chrome이 곱셈을 무시</b>해 한 칸만 움직였습니다.<br>이동 거리를 <b>화면에서 직접 재서</b>, 어느 브라우저에서나 같게 동작하도록 JS로 넣었습니다.</p></div>
+    <div class="card"><h5>멈출 수 있는 자동 재생</h5><p>움직이는 콘텐츠가 불편하거나 방해될 수 있는 사용자를 고려해, <b>웹 접근성 기준(WCAG 2.2.2)</b>에 맞춰 멈출 수 있게 만들었습니다.<br><b>멈춤 버튼</b>을 두고, 마우스를 올리거나 키보드로 접근하면 멈추며, <b>움직임 줄이기</b> 설정 사용자에게는 처음부터 멈춘 채 시작합니다.</p></div>
   </div>
   <div class="page">10</div>
 </section>
@@ -682,14 +699,14 @@
   <div class="fx">
     <div class="ts" style="margin-top:0">
       <div class="k red">상황</div><div><p>새 버전을 배포한 뒤 다시 들어온 사용자는 <b>상품 상세 화면이 통째로 뜨지 않았습니다.</b><br>강력 새로고침을 아는 사람만 빠져나올 수 있었습니다.</p></div>
-      <div class="k">원인</div><div><p>빌드마다 JS 파일 이름(해시)이 바뀝니다.<br>그런데 <code>index.html</code>에 캐시 규칙이 없어 브라우저가 <b>옛 index.html을 알아서 캐시</b>했고,<br>이미 지워진 파일을 요청해 <b>404</b>가 났습니다.<br>상품 상세처럼 나중에 불러오는(lazy) 화면만 깨진 이유입니다.</p></div>
+      <div class="k">원인</div><div><p>빌드마다 JS 파일 이름(해시)이 바뀝니다.<br>그런데 <code>index.html</code>에 캐시 규칙이 없어 브라우저가 <b>옛 index.html을 알아서 캐시</b>했고,<br>이미 지워진 파일을 요청해 <b>404</b>가 났습니다.<br>홈처럼 미리 받아둔 화면은 멀쩡했고, <b>상품 상세처럼 눌러야 그때 불러오는(lazy) 화면만</b> 깨졌습니다.</p></div>
       <div class="k mint">해결</div><div><p><b>index.html만 캐시하지 않고</b>(no-store), 이름에 해시가 붙은 <code>/assets/*</code>는 <b>1년 캐시</b>를 그대로 두었습니다.<br>내용이 바뀌면 이름도 바뀌니 오래 두어도 안전합니다.</p></div>
-      <div class="k">놓치기 쉬운 점</div><div><p>nginx는 하위 블록에 헤더를 하나라도 추가하면 상위 보안 헤더를 물려주지 않습니다.<br>빠져 있던 <b>보안 헤더를 다시 적고</b> <code>nginx -t</code>로 확인했습니다.</p></div>
+      <div class="k">점검</div><div><p>nginx는 하위 블록에 헤더를 하나라도 추가하면 상위 보안 헤더를 물려주지 않습니다.<br>빠져 있던 <b>보안 헤더를 다시 적고</b> <code>nginx -t</code>로 확인했습니다.</p></div>
     </div>
     <div class="gest">
-      <div class="gcol"><div class="gh red">전 · index.html도 캐시</div>
+      <div class="gcol"><div class="gh red">전&ensp;index.html도 캐시</div>
         <div class="gpg cflow"><span class="cb old">옛 index.html<small>브라우저 캐시</small></span><span class="ca">→</span><span class="cb bad">detail-<b>a1b2</b>.js<small>404 · 배포로 지워짐</small></span></div></div>
-      <div class="gcol"><div class="gh mint">후 · index.html만 매번 새로</div>
+      <div class="gcol"><div class="gh mint">후&ensp;index.html만 매번 새로</div>
         <div class="gpg cflow"><span class="cb">새 index.html<small>no-store</small></span><span class="ca">→</span><span class="cb good">detail-<b>c3d4</b>.js<small>200 · 1년 캐시</small></span></div></div>
     </div>
   </div>
@@ -827,12 +844,9 @@
       <div class="role">
         <ul class="dot">
           <li>프론트엔드, UI/UX 디자인</li>
-          <li>프론트 초기 구조, Android 실행 환경</li>
-          <li><b>역할별 앱 셸</b> 역할에 따라 바뀌는 메뉴, 그룹 전환</li>
-          <li>가족 피드, 게시글, 댓글, 알림, 그룹 관리, 가입 승인, 마이페이지, 통화 리포트 화면</li>
-          <li><b>공용 컴포넌트</b> 팝업, 뒤로가기, 재시도 버튼</li>
-          <li><b>알림 이미지</b> 프로필 사진 표시, 사진이 없으면 알림 종류 아이콘</li>
-          <li><b>AI 전화 화면</b> Kotlin, Jetpack Compose 4개 화면 UI 개편</li>
+          <li>알림 이미지 프로필 사진 표시, 사진이 없으면 알림 종류 아이콘</li>
+          <li>AI 전화 화면 Kotlin, Jetpack Compose 4개 화면 UI 개편</li>
+          <li>가족 피드, 게시글, 댓글, 알림, 그룹 관리, 가입 승인, 마이페이지,<br>통화 리포트 화면</li>
         </ul>
       </div>
       <div class="foot meta">2026.07.06 – 08.10&emsp;SSAFY 공통 프로젝트</div>
@@ -851,7 +865,7 @@
   <div class="rtitle">
     <div class="kicker">패밀링크 | AI 전화</div>
     <h3>AI 전화와 통화 리포트 화면 UI 개편</h3>
-    <p>AI 전화 네 화면을 <b>밝은 배경 디자인</b>으로 바꾸고(Kotlin, Jetpack Compose),<br>통화가 끝나면 감정과 전할 말을 정리해 보여 주는 <b>통화 리포트 화면</b>을 개편했습니다.</p>
+    <p>AI 전화 네 화면을 밝은 배경 디자인으로 바꾸고,<br>통화가 끝나면 감정과 전할 말을 정리해 보여 주는 통화 리포트 화면을 개편했습니다.</p>
   </div>
   <div class="pshow"><ol class="bsteps"><li><b>대화 상대 고르기</b><span>AI 말투와 사진을 골라 안부 전화 시작</span></li><li><b>통화 중 자막</b><span>통화 내용을 큰 글씨 자막으로 표시</span></li><li><b>통화 리포트</b><span>감정, 전달할 말, 통화 기록을 한 화면에</span></li></ol><div class="phones"><div class="phone"><img src="assets/fl-persona.jpg" alt="패밀링크 AI 전화 상대 선택"></div><div class="phone"><img src="assets/fl-subtitle.jpg" alt="패밀링크 AI 전화 자막"></div><div class="phone"><img src="assets/fl-report.jpg" alt="패밀링크 통화 리포트" style="object-fit:cover"></div></div></div>
   <div class="page">19</div>
@@ -867,12 +881,12 @@
     <div class="ts" style="margin-top:0">
       <div class="k red">문제</div><div><p>서버는 보낸 사람 <b>사진 주소</b>를 주는데, 알림 목록엔 늘 이름 <b>첫 글자</b>만 떴습니다.</p></div>
       <div class="k">원인</div><div><p>프론트 파서가 사진 주소의 <b>타입만 검사하고 값을 안 넘겨</b>, 화면까지 주소가 오지 않았습니다.</p></div>
-      <div class="k mint">해결</div><div><p>파서가 <b>주소를 넘기게</b> 고치고, 빈 문자열은 null로 정리. (사진은 <b>팀의 이미지 캐시</b>로 그림)</p></div>
-      <div class="k mint">추가 개선</div><div><p>사진이 없으면 <b>이동할 탭 아이콘</b>을 같은 크기로 그려, 갈 곳이 보이고 줄도 안 어긋나게.</p></div>
+      <div class="k mint">해결</div><div><p>파서가 <b>주소를 넘기도록</b> 고치고, 빈 문자열은 null로 정리했습니다. (사진 표시는 <b>팀 공용 이미지 캐시</b>를 사용했습니다.)</p></div>
+      <div class="k mint">추가 개선</div><div><p>사진이 없으면 <b>이동할 탭 아이콘</b>을 같은 크기로 그려, 갈 곳이 보이고 줄도 어긋나지 않게 했습니다.</p></div>
     </div>
     <div class="gest">
-      <div><div class="gh red">전 · 첫 글자만</div><div class="gpg nlist"><div class="nrow"><span class="nav ini">김</span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
-      <div><div class="gh mint">후 · 사진, 없으면 이동할 탭 아이콘</div><div class="gpg nlist"><div class="nrow"><span class="nav pic"><img src="assets/fl-avatar.jpg" alt=""></span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M9 17v-4 M12 17v-7 M15 17v-2"/></svg></span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16 M9 3v4 M15 3v4"/></svg></span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
+      <div><div class="gh red">전&ensp;첫 글자만</div><div class="gpg nlist"><div class="nrow"><span class="nav ini">김</span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ini">알</span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
+      <div><div class="gh mint">후&ensp;사진, 없으면 이동할 탭 아이콘</div><div class="gpg nlist"><div class="nrow"><span class="nav pic"><img src="assets/fl-avatar.jpg" alt=""></span><span><b>김민수</b>님이 게시글을 올렸어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z M9 17v-4 M12 17v-7 M15 17v-2"/></svg></span><span><b>리포트</b>오늘 통화 리포트가 도착했어요</span></div><div class="nrow"><span class="nav ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16 M9 3v4 M15 3v4"/></svg></span><span><b>일정</b>내일 병원 일정이 있어요</span></div></div></div>
     </div>
   </div>
   <div class="page">20</div>
@@ -885,14 +899,14 @@
       <div class="kicker" style="font-size:23px;font-weight:700;color:var(--dim)">04</div>
       <div class="tags" style="margin-top:50px"><span class="tag">Vue</span><span class="tag">JavaScript</span><span class="tag">Django</span></div>
       <h2>Blind Dating</h2>
-      <div class="one">: AI 아바타와 취향 질문으로 매칭하는 웹 서비스</div>
+      <div class="one">: AI 아바타와 취향 질문으로 매칭하는 웹앱</div>
       <div class="role">
         <ul class="dot">
           <li>컨셉, UI/UX 디자인, Vue 화면 구현</li>
-          <li><b>AI 아바타</b> 사진 기반 Stable Diffusion 스타일 선택 화면</li>
-          <li><b>스와이프 질문</b> 아바타 생성을 기다리는 동안 답하는 취향 질문 흐름</li>
+          <li>AI 아바타 사진 기반 Stable Diffusion 스타일 선택 화면</li>
+          <li>스와이프 질문 아바타 생성을 기다리는 동안 답하는 취향 질문 흐름</li>
           <li>매칭, 채팅, 로딩 화면</li>
-          <li><b>공통 스타일</b> main.css</li>
+          <li>공통 스타일 main.css</li>
         </ul>
       </div>
       <div class="foot meta">2026.05.22 – 06.26&emsp;SSAFY 1학기 관통 프로젝트</div>
@@ -911,7 +925,7 @@
   <div class="rtitle">
     <div class="kicker">Blind Dating | 스와이프 질문</div>
     <h3>라이브러리 없이 구현한 스와이프 선택 제스처</h3>
-    <p>아바타가 만들어지는 동안 취향 질문에 답하도록, 하트를 좌우로 밀어 고르는 화면을 만들었습니다.<br>마우스와 터치를 같은 코드로 처리하고, 실수로 고르지 않게 기준을 두 단계로 나눴습니다.</p>
+    <p>Stable Diffusion 모델이 이미지를 생성하는 동안, 사용자를 기다리게 두지 않고 취향 질문에 답하도록 했습니다.<br>글이 많거나 오래 읽게 하면 이탈률이 높을 것 같다고 판단하여, 가볍게 넘기는 스와이프를 적용하였고,<br>이후 채팅 시 대화를 쉽게 시작할 수 있도록 취향 밸런스 질문을 넣었습니다.</p>
   </div>
   <div class="sw">
     <div class="ts" style="margin-top:0">
